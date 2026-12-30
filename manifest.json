@@ -1,6 +1,6 @@
 {
-  "name": "안전팀 근무표",
-  "short_name": "안전팀 근무표",
+  "name": "안전팀 근무 조회",
+  "short_name": "안전팀 근무 조회",
   "description": "삼성 P5 FAB 안전팀 5교대 근무표",
   "start_url": "./",
   "scope": "./",
