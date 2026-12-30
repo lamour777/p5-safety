@@ -1,4 +1,4 @@
-const CACHE_NAME = "safety-shift-v2.42";
+const CACHE_NAME = "safety-shift-v2.45";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./data.json"];
 self.addEventListener("install", e => {
   self.skipWaiting();
