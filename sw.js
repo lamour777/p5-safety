@@ -1,5 +1,5 @@
-const CACHE_NAME = "safety-shift-v4.87-now2";
-const ASSETS = ["./", "./index.html", "./manifest.json?v=now2", "./icon-192-now.png", "./icon-512-now.png", "./data.json"];
+const CACHE_NAME = "safety-shift-v4.87-now3";
+const ASSETS = ["./", "./index.html", "./manifest.json?v=now3", "./icon-192-now.png?v=3", "./icon-512-now.png?v=3", "./data.json"];
 self.addEventListener("install", e => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(ASSETS)).catch(() => {}));
