@@ -49,7 +49,7 @@ body{margin:0;padding:16px 14px calc(40px + env(safe-area-inset-bottom));backgro
 body.dark .role-btn{background:#252C38;border-color:#3B4558;color:#E5E7EB;}
 body.dark .role-btn.active{background:#2563EB;border-color:#2563EB;color:#FFFFFF;}
 
-.w-list{display:flex;flex-direction:column;gap:10px;}
+.w-list{display:flex;flex-direction:column;gap:10px;overflow-anchor:none;}
 .w-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#EEF0F3;border-radius:16px;padding:14px 16px;text-decoration:none;color:#111214;}
 .w-main{min-width:0;}
 .w-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
@@ -493,11 +493,20 @@ body.dark .modal-box{background:#1A1F28;box-shadow:0 12px 36px rgba(0,0,0,.55);}
   document.getElementById("capCloseBtn").addEventListener("click",()=>document.getElementById("capModal").classList.remove("open"));
   document.getElementById("capModal").addEventListener("click",e=>{if(e.target.id==="capModal")document.getElementById("capModal").classList.remove("open");});
 
-  qd.addEventListener("change",()=>{render();focusDateCol(qd.value);});
-  qh.addEventListener("change",()=>{hr=Number(qh.value);render();});
-  document.getElementById("prevDayBtn").addEventListener("click",()=>{qd.value=ad(qd.value||fmtDate(new Date()),-1);render();focusDateCol(qd.value);});
-  document.getElementById("nextDayBtn").addEventListener("click",()=>{qd.value=ad(qd.value||fmtDate(new Date()),1);render();focusDateCol(qd.value);});
-  document.getElementById("nowBtn").addEventListener("click",()=>{const n=new Date();qd.value=fmtDate(n);hr=n.getHours();render();focusDateCol(qd.value);});
+  function runKeepingAnchor(anchorEl, fn){
+    const prevTop = anchorEl ? anchorEl.getBoundingClientRect().top : null;
+    fn();
+    if(anchorEl && prevTop !== null){
+      const delta = anchorEl.getBoundingClientRect().top - prevTop;
+      if(Math.abs(delta) > 0.5) window.scrollBy(0, delta);
+    }
+  }
+
+  qd.addEventListener("change",()=>runKeepingAnchor(qd,()=>{render();focusDateCol(qd.value);}));
+  qh.addEventListener("change",()=>runKeepingAnchor(qh,()=>{hr=Number(qh.value);render();}));
+  document.getElementById("prevDayBtn").addEventListener("click",(e)=>runKeepingAnchor(e.currentTarget,()=>{qd.value=ad(qd.value||fmtDate(new Date()),-1);render();focusDateCol(qd.value);}));
+  document.getElementById("nextDayBtn").addEventListener("click",(e)=>runKeepingAnchor(e.currentTarget,()=>{qd.value=ad(qd.value||fmtDate(new Date()),1);render();focusDateCol(qd.value);}));
+  document.getElementById("nowBtn").addEventListener("click",(e)=>runKeepingAnchor(e.currentTarget,()=>{const n=new Date();qd.value=fmtDate(n);hr=n.getHours();render();focusDateCol(qd.value);}));
 
   buildMatrix();
   render();
